@@ -1,0 +1,719 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+
+  background:
+    linear-gradient(rgba(5, 5, 5, 0.9), rgba(5, 5, 5, 0.9)),
+    url("img/placa-tecnologica.jpg");
+
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+
+  color: white;
+}
+
+/* NAVBAR */
+
+header {
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 1000;
+
+  backdrop-filter: blur(10px);
+
+  background: rgba(0, 0, 0, 0.5);
+
+  border-bottom: 1px solid #00ff66;
+}
+
+nav {
+  max-width: 1200px;
+  margin: auto;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 20px;
+}
+
+.logo {
+  color: #00ff66;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+nav ul {
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+@media (max-width: 600px) {
+  nav {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  nav ul {
+    justify-content: center;
+  }
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: #00ff66;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 100vh;
+
+  max-width: 1200px;
+  margin: auto;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 120px 20px;
+}
+
+.hero-text {
+  max-width: 500px;
+}
+
+@media (max-width: 800px) {
+  .hero-text h1 {
+    font-size: 2.8rem;
+  }
+}
+
+.hero-text span {
+  color: #00ff66;
+}
+
+.hero-text p {
+  margin: 30px 0;
+  color: #bdbdbd;
+}
+
+.btn {
+  display: inline-block;
+
+  padding: 15px 30px;
+
+  border: 2px solid #00ff66;
+
+  border-radius: 10px;
+
+  color: #00ff66;
+
+  text-decoration: none;
+
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: #00ff66;
+  color: black;
+}
+
+.hero-img img {
+  width: 500px;
+  filter: drop-shadow(0 0 30px #00ff66);
+}
+
+/* TITULOS */
+
+h2 {
+  text-align: center;
+  color: #00ff66;
+  margin-bottom: 80px;
+  font-size: 2.5rem;
+}
+
+/* TIMELINE */
+
+#timeline {
+  padding: 100px 20px;
+}
+
+.timeline {
+  max-width: 1000px;
+  margin: auto;
+  position: relative;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 100%;
+  background: #00ff66;
+}
+
+.item {
+  width: 50%;
+  padding: 20px 40px;
+  position: relative;
+}
+
+.left {
+  left: 0;
+}
+
+.right {
+  left: 50%;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.05);
+
+  backdrop-filter: blur(15px);
+
+  border: 1px solid rgba(0, 255, 102, 0.3);
+
+  padding: 25px;
+
+  border-radius: 15px;
+
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 0 20px #00ff66;
+}
+
+.card h3 {
+  color: #00ff66;
+  margin-bottom: 10px;
+}
+
+/* EVOLUÇÃO */
+
+#evolucao {
+  padding: 100px 20px;
+}
+
+.cards {
+  max-width: 1200px;
+  margin: auto;
+
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.e-card {
+  background: rgba(255, 255, 255, 0.05);
+
+  border: 1px solid rgba(0, 255, 102, 0.3);
+
+  padding: 30px;
+
+  border-radius: 20px;
+
+  backdrop-filter: blur(15px);
+}
+
+.e-card h3 {
+  color: #00ff66;
+  margin-bottom: 20px;
+}
+
+/* FOOTER */
+
+footer {
+  text-align: center;
+  padding: 30px;
+  border-top: 1px solid rgba(0, 255, 102, 0.3);
+}
+
+/* RESPONSIVO */
+
+@media (max-width: 900px) {
+  .hero {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .hero-img img {
+    width: 350px;
+    margin-top: 50px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .timeline::before {
+    left: 20px;
+  }
+
+  .item {
+    width: 100%;
+    left: 0;
+    padding-left: 60px;
+  }
+}
+.item {
+  position: relative;
+}
+
+.item::after {
+  content: "";
+  position: absolute;
+  top: 30px;
+  width: 22px;
+  height: 22px;
+  background: #00ff66;
+  border-radius: 50%;
+  z-index: 2;
+  box-shadow: 0 0 15px #00ff66;
+}
+
+.left::after {
+  right: -11px;
+}
+
+.right::after {
+  left: -11px;
+}
+/* PROJETOS */
+
+#projetos {
+  padding: 100px 20px;
+}
+
+.projetos-grid {
+  max-width: 1200px;
+  margin: auto;
+
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+
+  gap: 30px;
+}
+
+.projeto-card {
+  background: rgba(255, 255, 255, 0.05);
+
+  border: 1px solid rgba(0, 255, 102, 0.3);
+
+  border-radius: 20px;
+
+  overflow: hidden;
+
+  backdrop-filter: blur(15px);
+
+  transition: 0.4s;
+}
+
+.projeto-card:hover {
+  transform: translateY(-10px);
+
+  box-shadow: 0 0 25px #00ff66;
+}
+
+.projeto-img {
+  height: 220px;
+
+  background: #111;
+
+  overflow: hidden;
+}
+
+.projeto-img img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  transition: 0.4s;
+}
+
+.projeto-card:hover img {
+  transform: scale(1.05);
+}
+
+.projeto-card h3 {
+  color: #00ff66;
+
+  padding: 20px 20px 10px;
+}
+
+.projeto-card p {
+  padding: 0 20px 20px;
+
+  color: #cfcfcf;
+}
+
+.projeto-card a {
+  display: block;
+
+  margin: 0 20px 20px;
+
+  text-align: center;
+
+  text-decoration: none;
+
+  color: #00ff66;
+
+  border: 1px solid #00ff66;
+
+  padding: 12px;
+
+  border-radius: 10px;
+
+  transition: 0.3s;
+}
+
+.projeto-card a:hover {
+  background: #00ff66;
+
+  color: #000;
+}
+/* INTRO */
+
+.intro {
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 100vh;
+
+  background: #050505;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+
+  z-index: 9999;
+
+  animation: fecharTela 4s forwards;
+}
+
+.palmeiras-logo {
+  width: 180px;
+
+  filter: drop-shadow(0 0 10px #00ff66) drop-shadow(0 0 25px #00ff66)
+    drop-shadow(0 0 40px #00ff66);
+
+  animation:
+    logoPalmeiras 2s ease,
+    flutuar 2s ease-in-out infinite;
+}
+
+.intro h1 {
+  color: #00ff66;
+  font-size: 4rem;
+
+  text-shadow:
+    0 0 10px #00ff66,
+    0 0 20px #00ff66,
+    0 0 40px #00ff66;
+
+  animation: textoEntrada 2s ease;
+}
+
+.intro p {
+  color: white;
+  opacity: 0;
+
+  animation: aparecer 1s forwards;
+  animation-delay: 1.5s;
+}
+
+/* ANIMAÇÕES */
+
+@keyframes logoPalmeiras {
+  0% {
+    transform: scale(0) rotate(-360deg);
+    opacity: 0;
+  }
+
+  100% {
+    transform: scale(1) rotate(0);
+    opacity: 1;
+  }
+}
+
+@keyframes textoEntrada {
+  0% {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes flutuar {
+  0% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes fecharTela {
+  0% {
+    opacity: 1;
+  }
+
+  85% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+/* FUNDO TECNOLÓGICO */
+
+.tech-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: hidden;
+
+  z-index: -2;
+}
+
+.tech-bg span {
+  position: absolute;
+
+  width: 2px;
+  height: 250px;
+
+  background: linear-gradient(transparent, #00ff66, transparent);
+
+  animation: linhas 8s linear infinite;
+
+  opacity: 0.4;
+}
+
+.tech-bg span:nth-child(1) {
+  left: 10%;
+  animation-delay: 0s;
+}
+
+.tech-bg span:nth-child(2) {
+  left: 25%;
+  animation-delay: 2s;
+}
+
+.tech-bg span:nth-child(3) {
+  left: 40%;
+  animation-delay: 4s;
+}
+
+.tech-bg span:nth-child(4) {
+  left: 60%;
+  animation-delay: 1s;
+}
+
+.tech-bg span:nth-child(5) {
+  left: 75%;
+  animation-delay: 3s;
+}
+
+.tech-bg span:nth-child(6) {
+  left: 90%;
+  animation-delay: 5s;
+}
+
+@keyframes linhas {
+  0% {
+    transform: translateY(-300px);
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 0.5;
+  }
+
+  80% {
+    opacity: 0.5;
+  }
+
+  100% {
+    transform: translateY(120vh);
+    opacity: 0;
+  }
+}
+/* METAS FUTURAS */
+
+#metas {
+  padding: 100px 20px;
+}
+
+.metas-grid {
+  max-width: 1200px;
+  margin: auto;
+
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+
+  gap: 25px;
+}
+
+.meta-card {
+  background: rgba(255, 255, 255, 0.05);
+
+  border: 1px solid rgba(0, 255, 102, 0.3);
+
+  border-radius: 20px;
+
+  padding: 30px;
+
+  text-align: center;
+
+  backdrop-filter: blur(15px);
+
+  transition: 0.4s;
+}
+
+.meta-card:hover {
+  transform: translateY(-10px);
+
+  box-shadow: 0 0 25px #00ff66;
+}
+
+.meta-card span {
+  font-size: 3rem;
+
+  display: block;
+
+  margin-bottom: 15px;
+}
+
+.meta-card h3 {
+  color: white;
+}
+
+.concluida {
+  border: 1px solid #00ff66;
+}
+.titulo-pulsando {
+  animation: pulsarNeon 1.5s infinite;
+}
+
+@keyframes pulsarNeon {
+  0%,
+  100% {
+    color: #00ff66;
+    text-shadow:
+      0 0 10px #00ff66,
+      0 0 20px #00ff66;
+  }
+
+  50% {
+    color: #ffffff;
+    text-shadow:
+      0 0 20px #00ff66,
+      0 0 40px #00ff66,
+      0 0 80px #00ff66,
+      0 0 120px #00ff66;
+  }
+}
+@media (max-width: 600px) {
+  .palmeiras-logo {
+    width: 120px;
+  }
+
+  .intro h1 {
+    font-size: 2.5rem;
+  }
+}
+/* ÍCONE FLUTUANTE */
+
+.icone-flutuante {
+  position: fixed;
+  bottom: 25px;
+  left: 25px;
+
+  width: 70px;
+  height: 70px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  font-size: 1.8rem;
+  font-weight: 700;
+
+  color: #00ff66;
+
+  border: 2px solid #00ff66;
+  border-radius: 50%;
+
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(10px);
+
+  box-shadow:
+    0 0 10px #00ff66,
+    0 0 20px #00ff66;
+
+  animation: flutuarIcone 3s ease-in-out infinite;
+
+  z-index: 999;
+}
+
+@keyframes flutuarIcone {
+  0% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-15px);
+  }
+
+  100% {
+    transform: translateY(0);
+  }
+}
